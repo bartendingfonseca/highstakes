@@ -63,7 +63,7 @@ const EN = {
   a5: 'Yes, and they get the same care as everything else on the menu.',
   book_label: 'Reservations',
   book_title: "Let's plan your night",
-  book_text: 'Tell us a little about your event and we'll get in touch with you.',
+  book_text: "Tell us a little about your event and we'll get in touch with you.",
   wa_alt: 'Prefer WhatsApp? Message us at <strong>+52 722 168 9084</strong>',
   f_name: 'Name',
   f_email: 'Email',
