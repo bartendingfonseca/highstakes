@@ -12,7 +12,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
 body {
   background: var(--aub);
   color: var(--blush);
@@ -80,7 +80,7 @@ section { padding: 5.5rem var(--pad); }
 .top { background: var(--aub); }
 .top.solid { background: rgba(50, 27, 48, .94); backdrop-filter: blur(10px); border-color: var(--line); }
 .logo { font-size: 1.45rem; font-weight: 600; letter-spacing: .16em; text-decoration: none; color: var(--blush); text-align: center; line-height: 1; }
-.top .logo img { height: 1.6rem; width: auto; }
+.top .logo img { height: 4rem; width: auto; }
 .top-actions { display: flex; gap: 1.2rem; align-items: center; font-size: .78rem; letter-spacing: .06em; }
 .top-actions a { text-decoration: none; }
 .top-actions a:hover { color: var(--brass); }
@@ -90,13 +90,13 @@ section { padding: 5.5rem var(--pad); }
   padding: .3rem 0 .3rem 1.1rem; cursor: pointer;
 }
 @media (max-width: 640px) {
-  .top .logo img { height: 1.25rem; }
+  .top .logo img { height: 3.3rem; }
   .top-actions { flex-direction: column; align-items: flex-end; gap: .35rem; font-size: .8rem; }
   .lang { border: 0; padding: 0; }
 }
 
 /* Hero: photo mosaic, then title */
-.hero { padding: 6.25rem 0 4rem; }
+.hero { padding: 8rem 0 4rem; }
 .mosaic {
   display: grid; gap: 10px;
   grid-template-columns: repeat(4, 41vw);
@@ -211,7 +211,14 @@ cite { display: block; margin-top: .5rem; font-style: normal; font-size: .72rem;
 .faq details p { padding-bottom: 1.5rem; opacity: .85; }
 
 /* Booking */
-.book { background: var(--aub); }
+.book { background: var(--aub); position: relative; overflow: hidden; }
+/* Discreet king watermark behind the booking form */
+.book::after {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  right: -4rem; bottom: -2rem; width: min(34rem, 80vw); aspect-ratio: 157 / 285;
+  background: url(logo/icon.svg) center / contain no-repeat; opacity: .05;
+}
+.book > * { position: relative; z-index: 1; }
 .book > * { max-width: 40rem; }
 .wa-big {
   display: flex; gap: 1rem; align-items: center;
